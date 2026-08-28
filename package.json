@@ -1,0 +1,21 @@
+{
+  "name": "maxkee-microservices",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Microservices monorepo with API gateway and shared libraries",
+  "workspaces": [
+    "services/*",
+    "shared/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n gateway,user,order,product,notification \"npm run dev -w api-gateway\" \"npm run dev -w user-service\" \"npm run dev -w order-service\" \"npm run dev -w product-service\" \"npm run dev -w notification-service\"",
+    "build": "npm run build -w @maxkee/types && npm run build -w @maxkee/utils && npm run build -w @maxkee/middleware && npm run build -w api-gateway -w user-service -w order-service -w product-service -w notification-service",
+    "docker:up": "docker compose up -d",
+    "docker:down": "docker compose down",
+    "docker:build": "docker compose build"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "typescript": "^5.8.3"
+  }
+}
